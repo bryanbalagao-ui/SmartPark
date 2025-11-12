@@ -1,0 +1,49 @@
+# SmartPark System
+
+## Overview
+SmartPark is a simple parking management REST API using Spring Boot and H2 in-memory database.
+
+## Build and Run
+```bash
+mvn clean spring-boot:run
+
+
+H2 Database
+
+Visit: http://localhost:8080/h2-console
+
+JDBC URL: jdbc:h2:mem:smartparkdb
+User: sa
+Password: (leave blank)
+
+CURL Commands
+
+Create a parking lot
+curl -X POST http://localhost:8080/parking/lots \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2MjkyMzM3NCwiZXhwIjoxNzYyOTI2OTc0fQ.XGlCtLFsxp4OudF23JUczV0F9pfmxbeYzwy-D1RSHHQ" \
+  -d '{"lotId":"A1","capacity":50}'
+
+
+Get all parking lots
+curl -X GET http://localhost:8080/parking/lots \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2MjkyMzM3NCwiZXhwIjoxNzYyOTI2OTc0fQ.XGlCtLFsxp4OudF23JUczV0F9pfmxbeYzwy-D1RSHHQ"
+
+
+Check occupancy for a specific lot
+curl -X GET http://localhost:8080/parking/lots/A1/occupancy \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2MjkyMzM3NCwiZXhwIjoxNzYyOTI2OTc0fQ.XGlCtLFsxp4OudF23JUczV0F9pfmxbeYzwy-D1RSHHQ"
+
+
+Vehicle check-in
+curl -X POST http://localhost:8080/parking/checkin \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2MjkyMzM3NCwiZXhwIjoxNzYyOTI2OTc0fQ.XGlCtLFsxp4OudF23JUczV0F9pfmxbeYzwy-D1RSHHQ" \
+  -d '{"licensePlate":"ABC123","lotId":"A1"}'
+
+
+Vehicle check-out
+curl -X POST http://localhost:8080/parking/checkout \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc2MjkyMzM3NCwiZXhwIjoxNzYyOTI2OTc0fQ.XGlCtLFsxp4OudF23JUczV0F9pfmxbeYzwy-D1RSHHQ" \
+  -d '{"licensePlate":"ABC123"}'
